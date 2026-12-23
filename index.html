@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cervejaria Barril Torto | cervejas artesanais (projeto de portfólio)</title>
+  <meta name="description" content="Cervejaria fictícia com seis cervejas, régua de cor e amargor para escolher e loja demonstrativa. Projeto de portfólio.">
+  <meta name="theme-color" content="#1B3A8C">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Cervejaria Barril Torto">
+  <meta property="og:description" content="Escolha sua cerveja pela cor e pelo amargor. Negócio fictício, loja demonstrativa.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B3A8C'/%3E%3Cg transform='rotate(-12 16 16)'%3E%3Cpath d='M10 5h12q5 11 0 22H10Q5 16 10 5z' fill='%23D98E1F'/%3E%3Cpath d='M8 12h16M8 20h16' stroke='%2317180F' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;800&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="#conteudo">Barril Torto</a>
+    <nav aria-label="Seções">
+      <a href="#regua">Régua</a>
+      <a href="#cervejas">Cervejas</a>
+      <a href="#fabrica">Fábrica e bar</a>
+    </nav>
+    <button type="button" id="abrir-carrinho" class="botao-carrinho" aria-haspopup="dialog">Carrinho <span id="contador">0</span></button>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura" aria-labelledby="titulo-abertura">
+      <div>
+        <h1 id="titulo-abertura">Cerveja boa não precisa andar em linha reta</h1>
+        <p>Seis receitas feitas em tanques pequenos, num galpão onde nenhum barril fica de pé direito. Escolha pela cor, pelo amargor ou só pelo rótulo.</p>
+        <p class="acoes">
+          <a class="botao" href="#regua">Achar minha cerveja</a>
+          <a class="link-claro" href="#cervejas">Ver a prateleira</a>
+        </p>
+      </div>
+      <div class="trio" id="trio" aria-hidden="true"></div>
+    </section>
+
+    <noscript><p class="sem-js">Ative o JavaScript para ver as cervejas e usar a loja demonstrativa.</p></noscript>
+
+    <section id="regua" class="regua" aria-labelledby="titulo-regua">
+      <h2 id="titulo-regua">Da mais clara à mais escura, da mais mansa à mais amarga</h2>
+      <p class="apoio">Para a direita, a cerveja escurece (EBC). Para cima, amarga mais (IBU). Toque num rótulo para conhecer.</p>
+      <div class="regua-grade">
+        <div class="grafico">
+          <span class="nome-ibu">Amargor (IBU)</span>
+          <div class="eixo-ibu" id="eixo-ibu" aria-hidden="true"></div>
+          <div class="moldura"><div class="campo" id="campo" role="group" aria-label="Cervejas posicionadas por cor e amargor"></div></div>
+          <div class="eixo-ebc" id="eixo-ebc" aria-hidden="true"></div>
+          <span class="nome-ebc">Cor (EBC)</span>
+        </div>
+        <div class="escolha" id="escolha" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="cervejas" class="cervejas" aria-labelledby="titulo-cervejas">
+      <h2 id="titulo-cervejas">A prateleira</h2>
+      <div class="filtros">
+        <label>Estilo
+          <select id="filtro-familia">
+            <option value="todas">Todos os estilos</option>
+            <option value="claras">Pilsen e trigo</option>
+            <option value="acidas">Ácidas</option>
+            <option value="ipa">IPA</option>
+            <option value="maltadas">Maltadas e escuras</option>
+          </select>
+        </label>
+        <label>Intensidade
+          <select id="filtro-forca">
+            <option value="todas">Qualquer teor</option>
+            <option value="leve">Leve, até 4,9%</option>
+            <option value="media">Média, de 5% a 6,4%</option>
+            <option value="forte">Forte, 6,5% ou mais</option>
+          </select>
+        </label>
+        <p id="contagem" role="status"></p>
+      </div>
+      <ul class="prateleira" id="prateleira"></ul>
+      <div class="vazio" id="vazio" hidden>
+        <h3>Nenhuma cerveja com essa combinação</h3>
+        <p>Troque o estilo ou a intensidade, ou volte à prateleira inteira.</p>
+        <button type="button" class="botao" id="limpar">Limpar filtros</button>
+      </div>
+    </section>
+
+    <section id="fabrica" class="fabrica" aria-labelledby="titulo-fabrica">
+      <div>
+        <h2 id="titulo-fabrica">Fábrica e bar no mesmo galpão</h2>
+        <p>A história inventada é assim: o primeiro barril da casa chegou empenado e ninguém quis devolver. A cerveja saiu boa, o nome ficou, e hoje são quatro tanques a dez passos do balcão.</p>
+        <p>No bar, a torneira puxa direto do que foi feito ali. Peça a régua de degustação, com quatro copos pequenos, do mais claro ao mais escuro.</p>
+      </div>
+      <div class="visita">
+        <h3>Onde fica</h3>
+        <address>Rua das Pipas Tortas, 0<br>Vila Inventada, Cidade Fictícia<br><small>Endereço fictício. Não há o que visitar.</small></address>
+        <h3>Quando abre</h3>
+        <dl>
+          <div><dt>Quinta e sexta</dt><dd>17h às 23h</dd></div>
+          <div><dt>Sábado</dt><dd>12h às 23h</dd></div>
+          <div><dt>Domingo</dt><dd>12h às 19h</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto de portfólio. Negócio fictício. Beba com moderação. Venda proibida para menores de 18 anos.</p>
+  </footer>
+
+  <p class="so-leitor" id="aviso" role="status"></p>
+
+  <dialog id="porta" class="porta" aria-labelledby="titulo-porta" aria-describedby="texto-porta">
+    <h2 id="titulo-porta">Você tem 18 anos ou mais?</h2>
+    <p id="texto-porta">A Barril Torto fala de bebida alcoólica. Só entra quem é maior de idade.</p>
+    <div class="porta-botoes">
+      <button type="button" class="botao" id="sou-maior">Tenho 18 anos ou mais</button>
+      <button type="button" class="botao botao-contorno" id="sou-menor">Tenho menos de 18</button>
+    </div>
+    <p id="recado-menor" role="alert"></p>
+  </dialog>
+
+  <dialog id="gaveta" class="gaveta" aria-labelledby="titulo-gaveta">
+    <div class="gaveta-conteudo">
+      <div class="gaveta-topo">
+        <h2 id="titulo-gaveta" tabindex="-1">Seu carrinho</h2>
+        <button type="button" class="link" id="fechar-gaveta">Fechar</button>
+      </div>
+
+      <div id="vista-carrinho">
+        <p id="carrinho-vazio">O carrinho está vazio. Feche o painel e escolha uma cerveja na prateleira.</p>
+        <ul id="itens"></ul>
+        <div id="rodape-gaveta">
+          <p id="meta-frete"></p>
+          <dl class="contas">
+            <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+            <div><dt>Frete demonstrativo</dt><dd id="frete"></dd></div>
+            <div class="total"><dt>Total</dt><dd id="total"></dd></div>
+          </dl>
+          <button type="button" class="botao largo" id="finalizar">Finalizar pedido</button>
+        </div>
+      </div>
+
+      <div id="vista-resumo" hidden>
+        <p class="alerta">Isto é uma demonstração. Nada foi comprado, nada será entregue e nenhum dado pessoal ou de pagamento é pedido.</p>
+        <ul id="resumo-itens"></ul>
+        <p><strong id="resumo-total"></strong></p>
+        <button type="button" class="botao largo" id="voltar">Voltar ao carrinho</button>
+      </div>
+
+      <p class="so-leitor" id="aviso-gaveta" role="status"></p>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
