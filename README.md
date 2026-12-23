@@ -22,7 +22,7 @@ Abra o arquivo `index.html` no navegador. Não há build nem instalação. As fo
 | `css/styles.css` | Estilos |
 | `js/data.js` | Catálogo (preços em centavos) |
 | `js/cart.js` | Regras do carrinho e dos filtros |
-| `js/art.js` | Latas em SVG |
+| `js/art.js` | Fotos das cervejas (Unsplash, ilustrativas) |
 | `js/app.js` | Interface |
 
 Projeto de portfólio. Beba com moderação. Venda proibida para menores de 18 anos.

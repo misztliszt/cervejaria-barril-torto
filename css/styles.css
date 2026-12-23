@@ -59,11 +59,7 @@ button { cursor: pointer; }
 }
 .abertura .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
 .link-claro { color: var(--lupulo); font-weight: 700; text-underline-offset: 4px; }
-.trio { display: flex; justify-content: center; align-items: flex-end; }
-.trio .lata { width: 34%; max-width: 190px; height: auto; }
-.trio .lata:nth-child(1) { transform: rotate(-12deg) translateY(1rem); }
-.trio .lata:nth-child(2) { transform: rotate(4deg) translateY(-1.5rem); position: relative; margin: 0 -2%; }
-.trio .lata:nth-child(3) { transform: rotate(14deg) translateY(1.5rem); }
+.trio .foto { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-inline: auto; border: var(--traco); border-radius: 18px; background: var(--malte, #D98E1F); }
 .sem-js { padding: 1rem var(--margem); }
 
 /* Régua */
@@ -92,7 +88,7 @@ button { cursor: pointer; }
 .eixo-ebc { grid-column: 2; position: relative; height: 1.6rem; margin: 0 33px; font-size: .85rem; }
 .eixo-ebc span { position: absolute; transform: translateX(-50%); }
 .escolha { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 1.25rem; align-items: start; border-top: 8px solid var(--cobalto); padding-top: 1.25rem; }
-.escolha .lata { width: 100%; height: auto; transform: rotate(-6deg); }
+.escolha .foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: var(--traco); border-radius: 10px; }
 .escolha h3 { font-size: 1.35rem; }
 .ficha { font-weight: 700; }
 
@@ -104,9 +100,8 @@ select { min-height: 46px; width: 100%; padding: .4rem .7rem; background: var(--
 .filtros p { margin: 0 0 .6rem auto; font-weight: 500; }
 .prateleira { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; background: var(--tinta); border: var(--traco); }
 .cerveja { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); background: var(--espuma); }
-.palco { display: flex; align-items: center; justify-content: center; padding: 1.5rem 1rem; border-right: var(--traco); }
-.palco .lata { width: 100%; max-width: 150px; height: auto; transform: rotate(-4deg); }
-.cerveja:nth-child(even) .palco .lata { transform: rotate(5deg); }
+.palco { position: relative; min-height: 18rem; border-right: var(--traco); background: var(--tinta, #17180F); }
+.palco .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .descricao { display: flex; flex-direction: column; padding: 1.25rem; min-width: 0; }
 .descricao h3 { margin-bottom: .2rem; }
 .estilo { font-weight: 700; color: var(--cobalto); }
@@ -169,7 +164,7 @@ dialog { color: var(--tinta); background: var(--espuma); border: var(--traco); }
   .botao-carrinho { margin-left: auto; }
   .cerveja { grid-template-columns: minmax(0, 1fr); }
   .palco { border-right: 0; border-bottom: var(--traco); }
-  .palco .lata { max-width: 130px; }
+  .palco { aspect-ratio: 4 / 3; min-height: 0; }
   .moldura { padding: 26px; }
   .eixo-ibu { margin: 29px 0; }
   .ponto { width: 36px; height: 36px; font-size: .65rem; }

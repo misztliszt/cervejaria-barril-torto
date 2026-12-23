@@ -103,7 +103,7 @@
     corpo.appendChild(criar('p', 'ficha', c.estilo + ', ' + numero.format(c.abv) + '% de álcool, ' + c.ibu + ' IBU, ' + c.ebc + ' EBC'));
     corpo.appendChild(criar('p', '', c.notas));
     corpo.appendChild(botao('Adicionar ' + reais(c.preco), 'botao', 'Adicionar ' + c.nome + ' ao carrinho, ' + reais(c.preco), function () { adicionar(c.id); }));
-    caixa.replaceChildren(B.lata(c), corpo);
+    caixa.replaceChildren(B.foto(c), corpo);
   }
 
   /* ---------- Catálogo ---------- */
@@ -114,8 +114,7 @@
       item.dataset.id = c.id;
 
       var palco = criar('div', 'palco');
-      palco.style.background = c.fundo === '#F3F5F7' ? '#1B3A8C' : '#FFFFFF';
-      palco.appendChild(B.lata(c));
+      palco.appendChild(B.foto(c));
 
       var corpo = criar('div', 'descricao');
       corpo.appendChild(criar('h3', '', c.nome));
@@ -292,9 +291,7 @@
     });
   }
 
-  ['rua-sem-prumo', 'tombo-de-lupulo', 'azedinha-manca'].forEach(function (id) {
-    $('trio').appendChild(B.lata(loja.buscar(catalogo, id)));
-  });
+  $('trio').appendChild(B.fotoAbertura());
   montarRegua();
   montarCatalogo();
   aplicarFiltros();
